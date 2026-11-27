@@ -322,3 +322,12 @@ SELECT * FROM aluno_responsavel;
 
 -- 10. Testar tabela turma_disciplina_professor
 SELECT * FROM turma_disciplina_professor;
+
+SELECT 
+    t.serie,
+    t.quantidade_aluno,
+    e.nome AS nome_escola
+FROM turma t
+INNER JOIN escola e ON t.fk_escola = e.id_escola
+ORDER BY t.quantidade_aluno DESC
+LIMIT 5;
