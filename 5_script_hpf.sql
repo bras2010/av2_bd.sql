@@ -331,3 +331,15 @@ FROM turma t
 INNER JOIN escola e ON t.fk_escola = e.id_escola
 ORDER BY t.quantidade_aluno DESC
 LIMIT 5;
+
+
+SELECT 
+    a.nome AS nome_aluno,
+    r.nome AS nome_responsavel,
+    r.telefone AS telefone_responsavel,
+    ar.parentesco
+FROM aluno a
+INNER JOIN aluno_responsavel ar ON a.id_aluno = ar.fk_aluno
+INNER JOIN responsavel r ON ar.fk_responsavel = r.id_responsavel
+WHERE ar.parentesco = 'Mãe'
+ORDER BY a.nome DESC;
