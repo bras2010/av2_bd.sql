@@ -343,3 +343,18 @@ INNER JOIN aluno_responsavel ar ON a.id_aluno = ar.fk_aluno
 INNER JOIN responsavel r ON ar.fk_responsavel = r.id_responsavel
 WHERE ar.parentesco = 'Mãe'
 ORDER BY a.nome DESC;
+
+SELECT 
+    e.nome AS nome_escola,
+    t.serie AS serie_turma,
+    d.nome AS nome_disciplina,
+    p.nome AS nome_professor
+FROM turma_disciplina_professor tdp
+INNER JOIN turma t ON tdp.fk_turma = t.id_turma
+INNER JOIN escola e ON t.fk_escola = e.id_escola
+INNER JOIN disciplina d ON tdp.fk_disciplina = d.id_disciplina
+INNER JOIN professor p ON tdp.fk_professor = p.id_professor
+WHERE t.serie LIKE '%Fundamental%'
+ORDER BY t.serie ASC
+LIMIT 4;
+
